@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMS Verification - Starlink Uganda</title>
-    <link rel="icon" type="image/png" href="/static/images/starlink_logo_new.png">
+    <link rel="icon" type="image/png" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Starlink_Logo.svg/960px-Starlink_Logo.svg.png">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,7 +45,25 @@
             display: flex; align-items: center; justify-content: space-between;
         }
         .brand { display: flex; align-items: center; gap: 10px; }
-        .brand-logo-img { height: 54px; width: auto; display: block; }
+
+        /* Logo wrapper: white pill so dark Starlink wordmark stays readable on black header */
+        .brand-logo-wrap {
+            background: var(--white);
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .brand-logo-img {
+            height: 26px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
         .brand-divider { width: 1px; height: 26px; background: rgba(255,255,255,0.25); margin: 0 4px; }
         .brand-sub { font-size: 12px; color: var(--gray-400); font-weight: 500; letter-spacing: 0.5px; }
 
@@ -263,6 +281,8 @@
             .main { padding: 28px 22px 44px; }
             .sms-band { padding: 32px 28px 26px; }
             .sms-body { padding: 30px 28px 32px; }
+            .brand-logo-img { height: 30px; }
+            .brand-logo-wrap { height: 48px; }
         }
     </style>
 </head>
@@ -271,7 +291,15 @@
     <header class="header">
         <div class="header-inner">
             <a href="/" class="brand">
-                <img src="/static/images/starlink_logo_new.png" alt="STARLINK" class="brand-logo-img">
+                <div class="brand-logo-wrap">
+                    <img
+                        src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Starlink_Logo.svg/960px-Starlink_Logo.svg.png"
+                        alt="STARLINK"
+                        class="brand-logo-img"
+                        referrerpolicy="no-referrer"
+                        crossorigin="anonymous"
+                    >
+                </div>
                 <div class="brand-divider"></div>
                 <span class="brand-sub">Uganda Reseller</span>
             </a>
