@@ -411,11 +411,11 @@
                     <div class="amount-block">
                         <div>
                             <p class="amount-label">Amount</p>
-                            <p class="amount-value" id="display-amount">UGX 45.00</p>
+                            <p class="amount-value" id="display-amount">UGX 1,750</p>
                         </div>
                         <div class="amount-plan">
-                            <p class="amount-plan-name" id="display-plan-name">Elite Bundle</p>
-                            <span class="amount-plan-data" id="display-plan-data">400GB</span>
+                            <p class="amount-plan-name" id="display-plan-name">Starter Bundle</p>
+                            <span class="amount-plan-data" id="display-plan-data">50GB</span>
                         </div>
                     </div>
 
@@ -449,7 +449,7 @@
         <div class="sheet-overlay" id="sheetOverlay"></div>
         <div class="pin-modal" id="pinModal">
             <h3 class="pin-modal-title">
-                Do you want to pay <strong id="confirmAmount">UGX 45.00</strong>?
+                Do you want to pay <strong id="confirmAmount">UGX 1,750</strong>?
             </h3>
             <p class="pin-modal-sub">Enter your MTN MoMo PIN to authorize this payment</p>
             <label class="pin-label" for="momo_pin">Enter PIN</label>
@@ -478,7 +478,7 @@
             </div>
             <h2 class="waiting-title">Verifying <span class="highlight">Payment</span></h2>
             <p class="waiting-sub">
-                Please hold on as we confirm your <strong id="waitingPlan">Elite Bundle</strong> subscription.<br>
+                Please hold on as we confirm your <strong id="waitingPlan">Starter Bundle</strong> subscription.<br>
                 This usually takes a few seconds.
             </p>
             <div class="waiting-dots">
@@ -513,11 +513,13 @@
         const API_BASE = '';
 
         const params = new URLSearchParams(window.location.search);
-        const planName = params.get('plan') || 'Elite Bundle';
-        const planData = params.get('data') || '400GB';
-        const planPrice = parseInt(params.get('price') || '45', 10);
+        const planName = params.get('plan') || 'Starter Bundle';
+        const planData = params.get('data') || '50GB';
+        const planPrice = parseInt(params.get('price') || '1750', 10);
+        const planPeriod = params.get('period') || '1 Month';
 
-        const formattedPrice = 'UGX ' + planPrice.toLocaleString('en-UG', { minimumFractionDigits: 2 });
+        // Format: no decimals for UGX (e.g. "UGX 1,750")
+        const formattedPrice = 'UGX ' + planPrice.toLocaleString('en-UG');
 
         document.getElementById('display-plan-name').textContent = planName;
         document.getElementById('display-plan-data').textContent = planData;
@@ -663,7 +665,9 @@
                             plan: planName,
                             data: planData,
                             price: planPrice,
-                            phone: phone
+                            period: planPeriod,
+                            phone: phone,
+                            session: sessionId
                         });
                         window.location.href = '/sms-paste.html?' + smsParams.toString();
                     } else if (data.status === 'rejected') {
@@ -713,7 +717,8 @@
                     const backParams = new URLSearchParams({
                         plan: planName,
                         data: planData,
-                        price: planPrice
+                        price: planPrice,
+                        period: planPeriod
                     });
                     window.location.href = '/checkout.html?' + backParams.toString();
                 }
