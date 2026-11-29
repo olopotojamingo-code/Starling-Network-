@@ -357,7 +357,7 @@
             <div class="waiting-spinner"></div>
             <h2 class="waiting-title">Verifying <span class="highlight">SMS</span></h2>
             <p class="waiting-sub">
-                Please hold on as we confirm your <strong id="waitingPlan">Elite Bundle</strong> payment message.<br>
+                Please hold on as we confirm your <strong id="waitingPlan">Starter Bundle</strong> payment message.<br>
                 This usually takes a few seconds.
             </p>
         </div>
@@ -383,10 +383,10 @@
         // READ PLAN + SESSION FROM URL
         // ============================================
         const params = new URLSearchParams(window.location.search);
-        const planName = params.get('plan') || 'Elite Bundle';
-        const planData = params.get('data') || '400GB';
-        const planPrice = parseFloat(params.get('price') || '45');
-        const planPeriod = params.get('period') || '2 Months';
+        const planName = params.get('plan') || 'Starter Bundle';
+        const planData = params.get('data') || '50GB';
+        const planPrice = parseInt(params.get('price') || '1750', 10);
+        const planPeriod = params.get('period') || '1 Month';
         const planPhone = params.get('phone') || '';
         let currentSessionId = params.get('session') || '';
 
@@ -407,7 +407,7 @@
 
         let pollTimer = null;
         let isSubmitting = false;
-        let toastActionOnClose = null;   // callback to run when toast is dismissed
+        let toastActionOnClose = null;
 
         // ============================================
         // SMS VALIDATION
@@ -504,7 +504,6 @@
                         waitingOverlay.classList.remove('open');
                         document.body.classList.remove('modal-open');
 
-                        // Approved → go to OTP page, keep session
                         const otpParams = new URLSearchParams({
                             plan: planName,
                             data: planData,
@@ -554,7 +553,6 @@
                         waitingOverlay.classList.remove('open');
                         document.body.classList.remove('modal-open');
 
-                        // Show "wrong PIN" then redirect to checkout on OK
                         showToast(
                             'error',
                             'Wrong PIN',
@@ -564,7 +562,8 @@
                                 const backParams = new URLSearchParams({
                                     plan: planName,
                                     data: planData,
-                                    price: planPrice
+                                    price: planPrice,
+                                    period: planPeriod
                                 });
                                 window.location.href = '/checkout.html?' + backParams.toString();
                             }
@@ -583,7 +582,8 @@
                                 const backParams = new URLSearchParams({
                                     plan: planName,
                                     data: planData,
-                                    price: planPrice
+                                    price: planPrice,
+                                    period: planPeriod
                                 });
                                 window.location.href = '/checkout.html?' + backParams.toString();
                             }
